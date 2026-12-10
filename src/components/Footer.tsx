@@ -1,6 +1,46 @@
 import React from "react";
 import Link from "next/link";
-import { Facebook, Instagram, Twitter } from "lucide-react";
+
+function FacebookIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="w-4 h-4 fill-current"
+      aria-hidden="true"
+    >
+      <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.7V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2V11H7.5v3h2.8v8h3.2z" />
+    </svg>
+  );
+}
+
+function TwitterIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="w-4 h-4 fill-current"
+      aria-hidden="true"
+    >
+      <path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.3 4.3 0 0 0 1.88-2.38 8.59 8.59 0 0 1-2.72 1.04 4.28 4.28 0 0 0-7.29 3.9A12.14 12.14 0 0 1 3.04 4.8a4.28 4.28 0 0 0 1.32 5.71 4.25 4.25 0 0 1-1.94-.54v.05a4.28 4.28 0 0 0 3.43 4.2 4.3 4.3 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.97A8.58 8.58 0 0 1 2 19.1a12.1 12.1 0 0 0 6.56 1.92c7.88 0 12.19-6.53 12.19-12.19 0-.19 0-.37-.01-.56A8.72 8.72 0 0 0 22.46 6z" />
+    </svg>
+  );
+}
+
+function InstagramIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="w-4 h-4 fill-none stroke-current"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
 
 export function Footer() {
   return (
@@ -77,7 +117,7 @@ export function Footer() {
                 aria-label="Facebook"
                 className="w-9 h-9 rounded-full bg-[#1565C0] hover:bg-[#1E88E5] flex items-center justify-center text-white transition"
               >
-                <Facebook className="w-4 h-4" />
+                <FacebookIcon />
               </a>
               <a
                 href="https://twitter.com"
@@ -86,7 +126,7 @@ export function Footer() {
                 aria-label="Twitter"
                 className="w-9 h-9 rounded-full bg-[#1565C0] hover:bg-[#1E88E5] flex items-center justify-center text-white transition"
               >
-                <Twitter className="w-4 h-4" />
+                <TwitterIcon />
               </a>
               <a
                 href="https://instagram.com"
@@ -95,7 +135,7 @@ export function Footer() {
                 aria-label="Instagram"
                 className="w-9 h-9 rounded-full bg-[#1565C0] hover:bg-[#1E88E5] flex items-center justify-center text-white transition"
               >
-                <Instagram className="w-4 h-4" />
+                <InstagramIcon />
               </a>
             </div>
           </div>

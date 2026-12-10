@@ -2,14 +2,68 @@
 
 import React, {
   createContext,
+  useCallback,
   useContext,
-  useEffect,
   useMemo,
-  useState,
+  useSyncExternalStore,
 } from "react";
 import { CartItem, Product } from "@/types/product";
 
 const CART_STORAGE_KEY = "whatbytes_cart_v1";
+const SERVER_SNAPSHOT = "[]";
+
+const listeners = new Set<() => void>();
+
+function emitCartChange() {
+  listeners.forEach((listener) => listener());
+}
+
+function subscribeCart(listener: () => void) {
+  listeners.add(listener);
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key === CART_STORAGE_KEY) {
+      listener();
+    }
+  };
+  window.addEventListener("storage", handleStorage);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener("storage", handleStorage);
+  };
+}
+
+function getCartSnapshot(): string {
+  try {
+    return window.localStorage.getItem(CART_STORAGE_KEY) ?? SERVER_SNAPSHOT;
+  } catch {
+    return SERVER_SNAPSHOT;
+  }
+}
+
+function getServerCartSnapshot(): string {
+  return SERVER_SNAPSHOT;
+}
+
+const emptySubscribe = () => () => {};
+
+function readCartItems(): CartItem[] {
+  try {
+    const raw = getCartSnapshot();
+    const parsed = JSON.parse(raw) as CartItem[];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeCartItems(nextItems: CartItem[]) {
+  try {
+    window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(nextItems));
+  } catch {
+    // Ignore storage quota errors
+  }
+  emitCartChange();
+}
 
 interface CartContextValue {
   items: CartItem[];
@@ -25,68 +79,61 @@ interface CartContextValue {
 const CartContext = createContext<CartContextValue | undefined>(undefined);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>([]);
-  const [isHydrated, setIsHydrated] = useState(false);
+  const rawCart = useSyncExternalStore(
+    subscribeCart,
+    getCartSnapshot,
+    getServerCartSnapshot
+  );
+  const isHydrated = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
-  useEffect(() => {
+  const items = useMemo<CartItem[]>(() => {
     try {
-      const saved = window.localStorage.getItem(CART_STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved) as CartItem[];
-        if (Array.isArray(parsed)) {
-          setItems(parsed);
-        }
-      }
+      const parsed = JSON.parse(rawCart) as CartItem[];
+      return Array.isArray(parsed) ? parsed : [];
     } catch {
-      // Ignore malformed storage entries and start with an empty cart
-    } finally {
-      setIsHydrated(true);
+      return [];
     }
-  }, []);
+  }, [rawCart]);
 
-  useEffect(() => {
-    if (!isHydrated) return;
-    try {
-      window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [items, isHydrated]);
-
-  const addToCart = (product: Product, quantity = 1) => {
+  const addToCart = useCallback((product: Product, quantity = 1) => {
     const safeQty = Math.max(1, quantity);
-    setItems((prev) => {
-      const existing = prev.find((item) => item.product.id === product.id);
-      if (existing) {
-        return prev.map((item) =>
+    const current = readCartItems();
+    const existing = current.find((item) => item.product.id === product.id);
+    const next = existing
+      ? current.map((item) =>
           item.product.id === product.id
             ? { ...item, quantity: item.quantity + safeQty }
             : item
-        );
-      }
-      return [...prev, { product, quantity: safeQty }];
-    });
-  };
+        )
+      : [...current, { product, quantity: safeQty }];
+    writeCartItems(next);
+  }, []);
 
-  const removeFromCart = (productId: string) => {
-    setItems((prev) => prev.filter((item) => item.product.id !== productId));
-  };
+  const removeFromCart = useCallback((productId: string) => {
+    const current = readCartItems();
+    writeCartItems(current.filter((item) => item.product.id !== productId));
+  }, []);
 
-  const updateQuantity = (productId: string, quantity: number) => {
+  const updateQuantity = useCallback((productId: string, quantity: number) => {
+    const current = readCartItems();
     if (quantity <= 0) {
-      removeFromCart(productId);
+      writeCartItems(current.filter((item) => item.product.id !== productId));
       return;
     }
-    setItems((prev) =>
-      prev.map((item) =>
+    writeCartItems(
+      current.map((item) =>
         item.product.id === productId ? { ...item, quantity } : item
       )
     );
-  };
+  }, []);
 
-  const clearCart = () => {
-    setItems([]);
-  };
+  const clearCart = useCallback(() => {
+    writeCartItems([]);
+  }, []);
 
   const totalItems = useMemo(
     () => items.reduce((sum, item) => sum + item.quantity, 0),
@@ -110,7 +157,16 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       updateQuantity,
       clearCart,
     }),
-    [items, isHydrated, totalItems, subtotal]
+    [
+      items,
+      isHydrated,
+      totalItems,
+      subtotal,
+      addToCart,
+      removeFromCart,
+      updateQuantity,
+      clearCart,
+    ]
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { Suspense, useEffect, useState } from "react";
+import React, { Suspense, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Search, ShoppingCart, User, X } from "lucide-react";
@@ -11,11 +11,9 @@ function HeaderSearchInput() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const urlQuery = searchParams.get("q") ?? "";
-  const [query, setQuery] = useState(urlQuery);
+  const [draftQuery, setDraftQuery] = useState<string | null>(null);
 
-  useEffect(() => {
-    setQuery(urlQuery);
-  }, [urlQuery]);
+  const query = draftQuery !== null ? draftQuery : urlQuery;
 
   const updateSearchUrl = (nextQuery: string) => {
     const params = new URLSearchParams(
@@ -33,7 +31,7 @@ function HeaderSearchInput() {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const nextValue = e.target.value;
-    setQuery(nextValue);
+    setDraftQuery(nextValue);
     if (pathname === "/") {
       updateSearchUrl(nextValue);
     }
@@ -41,11 +39,12 @@ function HeaderSearchInput() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setDraftQuery(null);
     updateSearchUrl(query);
   };
 
   const handleClear = () => {
-    setQuery("");
+    setDraftQuery(null);
     if (pathname === "/") {
       updateSearchUrl("");
     }
@@ -65,6 +64,11 @@ function HeaderSearchInput() {
         type="search"
         value={query}
         onChange={handleChange}
+        onBlur={() => {
+          if (pathname === "/") {
+            setDraftQuery(null);
+          }
+        }}
         placeholder="Search for products..."
         aria-label="Search for products"
         className="w-full h-10 pl-10 pr-9 rounded-lg bg-[#0A5198] border border-white/40 text-sm text-white placeholder:text-blue-100/80 focus:outline-none focus:border-white focus:ring-2 focus:ring-white/25 transition [&::-webkit-search-cancel-button]:hidden"
