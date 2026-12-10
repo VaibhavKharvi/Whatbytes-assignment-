@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <rect width="600" height="450" fill="#ffffff"/>
+  <defs>
+    <radialGradient id="phoneShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#0f172a" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="chassis" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="35%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="screenBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="45%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#07346c"/>
+    </linearGradient>
+    <linearGradient id="wave1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="wave2" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#041e42"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0.85"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="300" cy="408" rx="110" ry="18" fill="url(#phoneShadow)"/>
+
+  <!-- Side buttons -->
+  <rect x="193" y="122" width="4" height="28" rx="2" fill="#334155"/>
+  <rect x="193" y="160" width="4" height="28" rx="2" fill="#334155"/>
+  <rect x="403" y="138" width="4" height="44" rx="2" fill="#334155"/>
+
+  <!-- Outer aluminum/titanium bezel -->
+  <rect x="196" y="42" width="208" height="360" rx="32" fill="url(#chassis)" stroke="#64748b" stroke-width="2"/>
+  <!-- Inner black bezel -->
+  <rect x="202" y="48" width="196" height="348" rx="27" fill="#090d16"/>
+
+  <!-- Screen with clipped abstract gradient -->
+  <clipPath id="screenClip">
+    <rect x="209" y="55" width="182" height="334" rx="22"/>
+  </clipPath>
+  <g clip-path="url(#screenClip)">
+    <rect x="209" y="55" width="182" height="334" fill="url(#screenBg)"/>
+    <path d="M209 210 C260 150 325 185 391 125 L391 389 L209 389 Z" fill="url(#wave1)"/>
+    <path d="M209 275 C270 215 330 270 391 220 L391 389 L209 389 Z" fill="url(#wave2)"/>
+    <!-- Subtle diagonal glass reflection -->
+    <path d="M209 55 L320 55 L209 250 Z" fill="#ffffff" fill-opacity="0.12"/>
+  </g>
+
+  <!-- Dynamic pill / front camera -->
+  <rect x="274" y="64" width="52" height="14" rx="7" fill="#090d16"/>
+  <circle cx="314" cy="71" r="3" fill="#1e293b"/>
+
+  <!-- Home indicator -->
+  <rect x="268" y="376" width="64" height="4" rx="2" fill="#ffffff" fill-opacity="0.75"/>
+</svg>

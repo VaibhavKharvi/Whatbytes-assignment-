@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <rect width="600" height="450" fill="#ffffff"/>
+  <defs>
+    <radialGradient id="coffeeShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ceramicBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="45%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="darkCeramic" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="woodCollar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b45309"/>
+      <stop offset="50%" stop-color="#92400e"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="305" cy="364" rx="195" ry="24" fill="url(#coffeeShadow)"/>
+
+  <!-- Carafe / Pour-over server -->
+  <path d="M188 188 L272 188 L296 340 C298 352 288 360 274 360 L186 360 C172 360 162 352 164 340 Z" fill="url(#ceramicBody)" stroke="#94a3b8" stroke-width="1.5"/>
+  <!-- Carafe handle -->
+  <path d="M178 214 C142 214 138 296 172 308" stroke="#cbd5e1" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <!-- Wood collar -->
+  <path d="M184 198 L276 198 L280 232 L180 232 Z" fill="url(#woodCollar)"/>
+  <!-- Pour-over dripper cone on top -->
+  <path d="M158 108 L302 108 L266 188 L194 188 Z" fill="url(#darkCeramic)" stroke="#1e293b" stroke-width="1.5"/>
+  <ellipse cx="230" cy="108" rx="72" ry="12" fill="#475569"/>
+  <ellipse cx="230" cy="108" rx="60" ry="8" fill="#1e293b"/>
+
+  <!-- Matching Ceramic Mug -->
+  <path d="M352 248 L452 248 L446 344 C445 354 436 360 424 360 L380 360 C368 360 359 354 358 344 Z" fill="url(#darkCeramic)" stroke="#1e293b" stroke-width="1.5"/>
+  <path d="M450 268 C482 268 482 326 447 326" stroke="#334155" stroke-width="13" stroke-linecap="round" fill="none"/>
+  <ellipse cx="402" cy="248" rx="50" ry="10" fill="#475569"/>
+  <ellipse cx="402" cy="250" rx="42" ry="7" fill="#3f2718"/>
+</svg>

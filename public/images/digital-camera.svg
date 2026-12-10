@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <rect width="600" height="450" fill="#ffffff"/>
+  <defs>
+    <radialGradient id="camShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#0f172a" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2f333a"/>
+      <stop offset="45%" stop-color="#1b1e23"/>
+      <stop offset="100%" stop-color="#0d0f12"/>
+    </linearGradient>
+    <linearGradient id="gripGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#15171b"/>
+      <stop offset="50%" stop-color="#25282e"/>
+      <stop offset="100%" stop-color="#121418"/>
+    </linearGradient>
+    <linearGradient id="barrelGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a3f47"/>
+      <stop offset="35%" stop-color="#1a1d22"/>
+      <stop offset="100%" stop-color="#0e1013"/>
+    </linearGradient>
+    <radialGradient id="glassGrad" cx="42%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="35%" stop-color="#1e293b"/>
+      <stop offset="70%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </radialGradient>
+    <linearGradient id="dialGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4b5563"/>
+      <stop offset="100%" stop-color="#1f2937"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="300" cy="358" rx="185" ry="24" fill="url(#camShadow)"/>
+
+  <!-- Viewfinder hump & top plate -->
+  <path d="M218 118 C222 102 232 96 250 96 L326 96 C344 96 354 102 358 118 Z" fill="url(#bodyGrad)" stroke="#3f4550" stroke-width="1"/>
+  <!-- Hot shoe -->
+  <rect x="268" y="90" width="40" height="8" rx="2" fill="#6b7280"/>
+  <!-- Top dials -->
+  <rect x="160" y="108" width="42" height="14" rx="3" fill="url(#dialGrad)"/>
+  <rect x="382" y="106" width="38" height="16" rx="3" fill="url(#dialGrad)"/>
+  <ellipse cx="144" cy="119" rx="12" ry="5" fill="#9ca3af"/>
+
+  <!-- Camera body -->
+  <rect x="122" y="120" width="346" height="218" rx="22" fill="url(#bodyGrad)" stroke="#3b4049" stroke-width="1.5"/>
+  <!-- Left ergonomic grip -->
+  <path d="M122 142 C122 128 134 120 150 120 L198 120 C206 120 212 128 212 140 L212 320 C212 332 204 338 192 338 L146 338 C132 338 122 328 122 314 Z" fill="url(#gripGrad)"/>
+  <!-- Red accent stripe on grip -->
+  <rect x="196" y="152" width="5" height="26" rx="2.5" fill="#dc2626"/>
+  <!-- AF assist light -->
+  <circle cx="228" cy="158" r="7" fill="#e5e7eb" stroke="#4b5563" stroke-width="2"/>
+
+  <!-- Outer Lens Barrel -->
+  <circle cx="316" cy="232" r="96" fill="url(#barrelGrad)" stroke="#525866" stroke-width="2.5"/>
+  <circle cx="316" cy="232" r="84" fill="#14171c" stroke="#374151" stroke-width="2"/>
+  <!-- Focus ring ribs -->
+  <circle cx="316" cy="232" r="74" fill="#1e222a" stroke="#4b5563" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <circle cx="316" cy="232" r="64" fill="#111317" stroke="#334155" stroke-width="2"/>
+  <!-- Inner optics -->
+  <circle cx="316" cy="232" r="52" fill="url(#glassGrad)"/>
+  <!-- Lens glare & coating reflection -->
+  <ellipse cx="298" cy="212" rx="18" ry="11" transform="rotate(-28 298 212)" fill="#60a5fa" fill-opacity="0.22"/>
+  <circle cx="335" cy="252" r="7" fill="#38bdf8" fill-opacity="0.18"/>
+  <circle cx="316" cy="232" r="22" fill="#020617" stroke="#1e293b" stroke-width="1.5"/>
+  <circle cx="308" cy="224" r="5" fill="#ffffff" fill-opacity="0.45"/>
+
+  <!-- Lens release button -->
+  <circle cx="212" cy="264" r="8" fill="#4b5563" stroke="#1f2937" stroke-width="1.5"/>
+</svg>

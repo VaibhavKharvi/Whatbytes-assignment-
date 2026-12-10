@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <rect width="600" height="450" fill="#ffffff"/>
+  <defs>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.18"/>
+      <stop offset="70%" stop-color="#0f172a" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="frameDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#33373d"/>
+      <stop offset="50%" stop-color="#191b1f"/>
+      <stop offset="100%" stop-color="#0d0e11"/>
+    </linearGradient>
+    <linearGradient id="lensGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3a4250"/>
+      <stop offset="45%" stop-color="#1a1f27"/>
+      <stop offset="100%" stop-color="#0a0c10"/>
+    </linearGradient>
+    <linearGradient id="lensGloss" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="templeGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22252a"/>
+      <stop offset="100%" stop-color="#0e1013"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="300" cy="340" rx="205" ry="26" fill="url(#shadow)"/>
+
+  <!-- Back temple arms -->
+  <path d="M108 186 L252 138 C264 134 275 138 282 146 L278 156 C272 150 264 148 254 151 L114 198 Z" fill="url(#templeGrad)"/>
+  <path d="M472 204 L528 164 C537 158 544 162 545 170 L538 176 C536 170 532 169 526 173 L474 216 Z" fill="url(#templeGrad)"/>
+
+  <!-- Main front frame -->
+  <path d="M96 178 C96 168 106 162 120 162 L248 172 C264 173 272 182 288 182 C304 182 314 174 330 175 L462 185 C478 186 486 194 484 206 L474 252 C468 282 442 296 404 294 C358 292 330 268 318 226 C312 206 300 202 288 202 C276 202 264 206 256 226 C242 266 212 286 168 284 C132 282 108 262 102 232 Z" fill="url(#frameDark)" stroke="#444952" stroke-width="1.5"/>
+
+  <!-- Left lens -->
+  <path d="M116 178 C116 174 121 172 128 172 L240 181 C250 182 254 190 250 206 C240 248 216 270 174 268 C140 266 120 248 116 218 Z" fill="url(#lensGrad)"/>
+  <path d="M122 178 L192 182 L152 264 C134 256 122 240 118 214 Z" fill="url(#lensGloss)"/>
+
+  <!-- Right lens -->
+  <path d="M326 188 C326 184 331 182 338 182 L456 192 C466 193 470 201 466 218 C456 260 432 280 392 278 C356 276 334 256 328 224 Z" fill="url(#lensGrad)"/>
+  <path d="M332 188 L402 192 L362 272 C344 264 332 248 328 222 Z" fill="url(#lensGloss)"/>
+
+  <!-- Metallic hinge pins -->
+  <rect x="102" y="182" width="10" height="4" rx="2" fill="#9ca3af"/>
+  <rect x="468" y="198" width="10" height="4" rx="2" fill="#9ca3af"/>
+  <path d="M270 185 Q288 189 306 186" stroke="#4b5563" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

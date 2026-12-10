@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <rect width="600" height="450" fill="#ffffff"/>
+  <defs>
+    <radialGradient id="lampShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metalDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#374151"/>
+      <stop offset="50%" stop-color="#1f2937"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="50%" cy="20%" r="70%">
+      <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#fde68a" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="290" cy="382" rx="135" ry="20" fill="url(#lampShadow)"/>
+  <!-- Light cone -->
+  <polygon points="325,134 435,154 465,335 280,335" fill="url(#lampGlow)"/>
+
+  <!-- Base -->
+  <ellipse cx="252" cy="368" rx="86" ry="20" fill="#111827"/>
+  <ellipse cx="252" cy="362" rx="82" ry="17" fill="url(#metalDark)" stroke="#4b5563" stroke-width="1.5"/>
+
+  <!-- Lower arm -->
+  <path d="M242 362 L182 222 L196 216 L256 358 Z" fill="url(#metalDark)"/>
+  <!-- Elbow joint -->
+  <circle cx="189" cy="218" r="14" fill="#374151" stroke="#6b7280" stroke-width="2"/>
+  <circle cx="189" cy="218" r="5" fill="#9ca3af"/>
+
+  <!-- Upper arm -->
+  <path d="M192 212 L342 114 L350 126 L200 224 Z" fill="url(#metalDark)"/>
+  <!-- Top joint -->
+  <circle cx="346" cy="120" r="11" fill="#374151" stroke="#6b7280" stroke-width="2"/>
+
+  <!-- Lamp head -->
+  <path d="M334 114 L428 134 C442 137 448 148 442 158 L322 134 C324 122 328 113 334 114 Z" fill="url(#metalDark)" stroke="#4b5563" stroke-width="1.5"/>
+  <ellipse cx="382" cy="146" rx="54" ry="8" transform="rotate(11 382 146)" fill="#fef9c3"/>
+</svg>
