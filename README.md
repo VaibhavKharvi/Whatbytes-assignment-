@@ -5,7 +5,7 @@ A responsive e-commerce product catalog and shopping cart web application built 
 ## Live Deployment
 
 - **Live URL:** _Add your Vercel deployment URL here after running `vercel --prod` (e.g. `https://whatbytes-store.vercel.app`)_
-- **Repository:** _Add your public GitHub repository URL here_
+- **Repository:** https://github.com/VaibhavKharvi/Whatbytes-assignment-
 
 ## Features Implemented
 
